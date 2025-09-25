@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="Laptop Support Portal">
+
+        <div class="slds-grid slds-gutters">
+
+            <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                        name="family"
+                        label="Product Family"
+                        value={selectedFamily}
+                        options={family}
+                        onchange={handleFamilyChange}
+                        class="slds-p-around_small">
+                    </lightning-combobox>
+                    
+                    <lightning-combobox
+                        name="product"
+                        label="Product Name"
+                        value={selectedProduct}
+                        options={productOptions}
+                        onchange={handleProductChange}
+                        disabled={productDisabled}
+                        class="slds-p-around_small">
+                    </lightning-combobox>
+                
+                    <lightning-combobox
+                        name="issue"
+                        label="Issue"
+                        value={selectedIssue}
+                        options={issueOptions}
+                        onchange={handleIssueChange}
+                        disabled={issueDisabled}
+                        class="slds-p-around_small">
+                    </lightning-combobox>
+                    
+                    
+                    
+                    <lightning-button
+                        class="slds-m-top_medium slds-align_absolute-center"
+                        variant="brand"
+                        label="Create New Case"
+                        onclick={createCaseHandler}
+                        disabled={createDisabled}>
+                    </lightning-button>
+            </div>
+
+            <div class="slds-col slds-size_2-of-3">
+                <h2 class="slds-text-heading_medium slds-p-bottom_small">Relevant Articles:</h2>               
+                <template if:false={showArticles}>
+                    <p class="slds-text-body_regular slds-p-around_small slds-text-color_weak">
+                        Select a product family to view relevant knowledge articles.
+                    </p>
+                </template>
+                <template if:true={showArticles}>                   
+                    
+                    <div class="slds-grid slds-wrap">
+                        <template for:each={articlesToShow} for:item="article">
+                            <div key={article.title} class="slds-col slds-size_1-of-3 slds-p-around_small">
+                                <lightning-card icon-name="standard:article">
+                                    <h3 class="slds-text-heading_small">
+                                        <a href={article.url} target="_blank">{article.title}</a>
+                                    </h3>
+                                    <p class="slds-p-horizontal_small">{article.description}</p>
+                                </lightning-card>
+                            </div>
+                        </template>
+                    </div>                    
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>
